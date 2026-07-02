@@ -1,0 +1,81 @@
+import { Callout } from 'fumadocs-ui/components/callout';
+
+---
+title: Authentication
+description: Learn how to authenticate your API requests to the Supportley API.
+full: true
+---
+
+All API requests require authentication using an API key. Include your API key in the request header.
+
+## Getting Your API Key
+
+1. Go to **Settings > API Keys** in your dashboard
+2. Click **Generate New Key**
+3. Copy the key and store it securely
+
+<Callout>API keys are shown only once after generation. Store them securely — you won't be able to see them again.</Callout>
+
+## Authentication Header
+
+Send your API key in the `Authorization` header:
+
+```bash
+curl -H "Authorization: Bearer sk_live_your_api_key_here" \
+  https://api.supportley.app/v1/chatbots
+```
+
+### cURL
+
+```bash
+curl -H "Authorization: Bearer sk_live_your_api_key_here" \
+  -H "Content-Type: application/json" \
+  https://api.supportley.app/v1/chatbots
+```
+
+### Node.js
+
+```javascript
+const response = await fetch("https://api.supportley.app/v1/chatbots", {
+  headers: {
+    Authorization: "Bearer sk_live_your_api_key_here",
+    "Content-Type": "application/json",
+  },
+});
+const data = await response.json();
+```
+
+### Python
+
+```python
+import requests
+
+response = requests.get(
+    "https://api.supportley.app/v1/chatbots",
+    headers={
+        "Authorization": "Bearer sk_live_your_api_key_here",
+        "Content-Type": "application/json",
+    },
+)
+data = response.json()
+```
+
+## API Key Types
+
+| Type | Prefix | Usage |
+|------|--------|-------|
+| Live | `sk_live_` | Production requests |
+| Test | `sk_test_` | Development and testing |
+| Publishable | `pk_live_` | Client-side usage (restricted) |
+
+## Rate Limiting
+
+API requests are rate-limited. See [Rate Limits](/docs/plans-and-billing/rate-limits) for details.
+
+## Error Codes
+
+| Code | Meaning |
+|------|---------|
+| `401` | Unauthorized — invalid or missing API key |
+| `403` | Forbidden — insufficient permissions |
+| `429` | Too Many Requests — rate limit exceeded |

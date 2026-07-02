@@ -1,0 +1,39 @@
+---
+title: Rate Limits
+description: Understand daily and monthly usage limits across Supportley plans.
+---
+
+Rate limits ensure fair usage and platform stability for all customers.
+
+## Message Limits
+
+Messages are counted per chatbot interaction. A single back-and-forth counts as two messages (one user, one bot).
+
+| Plan | Daily Limit | Monthly Limit |
+|------|-------------|---------------|
+| Starter | 50 | 1,000 |
+| Pro | 500 | 10,000 |
+| Enterprise | Custom | Custom |
+
+## API Rate Limits
+
+API requests are rate-limited to prevent abuse:
+
+| Endpoint | Rate Limit |
+|----------|------------|
+| Chatbots API | 100 req/min |
+| Conversations API | 60 req/min |
+| Messages API | 120 req/min |
+| Webhooks | 300 req/min |
+
+## What Happens When You Exceed Limits
+
+- **Daily limit exceeded**: AI responses stop until the next day (Starter) or automatically switch to a fallback message (Pro+)
+- **Monthly limit exceeded**: You can purchase additional message packs or upgrade your plan
+- **API rate limited**: You'll receive a `429 Too Many Requests` response; back off and retry
+
+## Checking Your Usage
+
+View your current usage in the **Billing** section of your dashboard. Usage resets:
+- Daily: at midnight UTC
+- Monthly: on your billing date

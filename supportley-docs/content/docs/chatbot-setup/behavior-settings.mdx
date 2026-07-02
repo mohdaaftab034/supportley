@@ -1,0 +1,40 @@
+---
+title: Behavior Settings
+description: Configure your chatbot's personality, system prompt, temperature, and context memory.
+---
+
+Behavior settings define how your chatbot interacts with customers. Fine-tune these to match your brand voice and support needs.
+
+## System Prompt
+
+The system prompt is the core instruction that guides your chatbot's behavior. It sets the personality, tone, and constraints.
+
+```yaml
+Example system prompt:
+You are a helpful support agent for Acme Corp.
+Be friendly, concise, and use a professional tone.
+Never make up information you don't have.
+If you don't know something, ask the user to contact human support.
+Always respond in the same language as the user.
+```
+
+## Temperature
+
+Controls response randomness:
+- **0.0 - 0.3**: More deterministic, consistent responses (recommended for support)
+- **0.4 - 0.7**: Balanced creativity and accuracy
+- **0.8 - 1.0**: More creative, varied responses (use with caution)
+
+## Context Memory
+
+Controls how much conversation history the chatbot remembers:
+- **Short (10 messages)**: Best for quick Q&A sessions
+- **Medium (25 messages)**: Good balance for most use cases
+- **Long (50 messages)**: For complex, multi-turn conversations
+
+## Guardrails
+
+Set rules to prevent unwanted behavior:
+- Block specific words or topics
+- Enforce response length limits
+- Require human escalation for sensitive topics

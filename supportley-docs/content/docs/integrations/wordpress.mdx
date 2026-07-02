@@ -1,0 +1,38 @@
+---
+title: WordPress Integration
+description: Add Supportley chatbot to your WordPress site.
+---
+
+## Method 1: Plugin (Recommended)
+
+1. Install the **Supportley Chatbot** plugin from the WordPress Plugin Directory
+2. Go to **Settings > Supportley**
+3. Enter your Chatbot ID
+4. Click **Save**
+
+The widget will automatically appear on all pages.
+
+## Method 2: Manual Code
+
+1. Go to **Appearance > Theme File Editor**
+2. Open `footer.php`
+3. Paste the embed code before `</body>`
+
+```php
+<?php if (function_exists('wp_footer')): wp_footer(); endif; ?>
+<script>
+window.supportleyChatbotId = "YOUR_CHATBOT_ID";
+</script>
+<script src="https://cdn.supportley.app/widget.js" defer></script>
+```
+
+## Method 3: Widget Area
+
+1. Go to **Appearance > Widgets**
+2. Add a **Custom HTML** widget to your footer
+3. Paste the embed code
+4. Save
+
+## WooCommerce Support
+
+The Supportley plugin for WordPress automatically detects WooCommerce products and can provide order-related support.

@@ -1,0 +1,67 @@
+import { Callout } from 'fumadocs-ui/components/callout';
+
+---
+title: Messages API
+description: Send and retrieve messages in conversations via the API.
+full: true
+---
+
+<Callout>All endpoints require authentication. See [Authentication](/docs/api-reference/authentication) for details.</Callout>
+
+## List Messages in a Conversation
+
+<span class="api-pill api-get">GET</span> `/v1/conversations/:conversation_id/messages`
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `limit` | number | ✗ | Results per page (max 100) |
+| `before` | string | ✗ | ISO timestamp — get messages before this date |
+
+```bash
+curl "https://api.supportley.app/v1/conversations/conv_456/messages" \
+  -H "Authorization: Bearer sk_live_your_api_key"
+```
+
+### Response
+
+```json
+{
+  "data": [
+    {
+      "id": "msg_789",
+      "conversation_id": "conv_456",
+      "role": "user",
+      "content": "How do I reset my password?",
+      "created_at": "2025-01-20T14:30:00Z"
+    },
+    {
+      "id": "msg_790",
+      "conversation_id": "conv_456",
+      "role": "assistant",
+      "content": "You can reset your password by visiting the settings page and clicking 'Forgot Password'.",
+      "created_at": "2025-01-20T14:30:03Z"
+    }
+  ]
+}
+```
+
+## Send a Message
+
+<span class="api-pill api-post">POST</span> `/v1/conversations/:conversation_id/messages`
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `role` | string | ✓ | `user` or `assistant` |
+| `content` | string | ✓ | Message content |
+
+```bash
+curl -X POST https://api.supportley.app/v1/conversations/conv_456/messages \
+  -H "Authorization: Bearer sk_live_your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "role": "assistant",
+    "content": "I have sent you a password reset email."
+  }'
+```
+
+<Callout>When sending as `assistant`, the message appears as if from the AI. Use this for manual agent replies.</Callout>

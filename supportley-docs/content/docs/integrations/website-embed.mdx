@@ -1,0 +1,60 @@
+---
+title: Website Embed
+description: Embed the Supportley chatbot on your website with a simple code snippet.
+---
+
+The website embed is the simplest way to add a Supportley chatbot to your site.
+
+## How It Works
+
+The embed is a JavaScript snippet that:
+
+1. Loads the Supportley widget script asynchronously
+2. Initializes your chatbot with your unique ID
+3. Renders a chat bubble on your website
+
+## Installation
+
+```html
+<script>
+  window.supportleyChatbotId = "YOUR_CHATBOT_ID";
+</script>
+<script src="https://cdn.supportley.app/widget.js" defer></script>
+```
+
+## Configuration Options
+
+Pass additional options via `window.supportleyConfig`:
+
+```html
+<script>
+  window.supportleyChatbotId = "YOUR_CHATBOT_ID";
+  window.supportleyConfig = {
+    position: "bottom-right",
+    theme: {
+      primaryColor: "#6366f1",
+      backgroundColor: "#ffffff",
+      textColor: "#111827",
+    },
+    greeting: {
+      message: "Hi! How can I help you today?",
+      delay: 3000,
+    },
+  };
+</script>
+<script src="https://cdn.supportley.app/widget.js" defer></script>
+```
+
+## Single Page Applications
+
+For SPAs (React, Vue, Angular), initialize the widget after the DOM is ready:
+
+```javascript
+useEffect(() => {
+  window.supportleyChatbotId = "YOUR_CHATBOT_ID";
+  const script = document.createElement("script");
+  script.src = "https://cdn.supportley.app/widget.js";
+  script.async = true;
+  document.body.appendChild(script);
+}, []);
+```

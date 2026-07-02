@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/preset.css";
+
+@theme {
+  --color-page-bg: #f5f5f5;
+  --color-section-alt: #ffffff;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+  --color-brand: #6366f1;
+  --color-brand-hover: #4f46e5;
+  --color-brand-light: #eef2ff;
+  --color-border-light: #e5e7eb;
+  --color-border-lighter: #f3f4f6;
+
+  --font-display: "Sora", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-fd-primary: #6366f1;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #eef2ff;
+  --color-fd-secondary-foreground: #4f46e5;
+  --color-fd-border: #e5e7eb;
+  --color-fd-accent: #f3f4f6;
+  --color-fd-accent-foreground: #111827;
+  --color-fd-muted: #f9fafb;
+  --color-fd-muted-foreground: #6b7280;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #111827;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #111827;
+  --color-fd-background: #f5f5f5;
+  --color-fd-foreground: #111827;
+}
+
+.dark {
+  --color-page-bg: #0f172a;
+  --color-section-alt: #1e293b;
+  --color-text-primary: #e2e8f0;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-brand: #818cf8;
+  --color-brand-hover: #6366f1;
+  --color-brand-light: #1e1b4b;
+  --color-border-light: #1e293b;
+  --color-border-lighter: #1e293b;
+
+  --color-fd-primary: #818cf8;
+  --color-fd-primary-foreground: #0f172a;
+  --color-fd-secondary: #1e1b4b;
+  --color-fd-secondary-foreground: #818cf8;
+  --color-fd-border: #1e293b;
+  --color-fd-accent: #1e293b;
+  --color-fd-accent-foreground: #e2e8f0;
+  --color-fd-muted: #1e293b;
+  --color-fd-muted-foreground: #94a3b8;
+  --color-fd-card: #1e293b;
+  --color-fd-card-foreground: #e2e8f0;
+  --color-fd-popover: #1e293b;
+  --color-fd-popover-foreground: #e2e8f0;
+  --color-fd-background: #0f172a;
+  --color-fd-foreground: #e2e8f0;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-page-bg);
+    color: var(--color-text-primary);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

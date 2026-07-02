@@ -1,0 +1,66 @@
+import { Callout } from 'fumadocs-ui/components/callout';
+
+---
+title: Webhooks API
+description: Receive real-time events from Supportley via webhooks.
+full: true
+---
+
+Webhooks allow your application to receive real-time events when certain actions happen in your Supportley account.
+
+## Setting Up a Webhook
+
+1. Go to **Settings > Webhooks** in your dashboard
+2. Click **Add Webhook**
+3. Enter your endpoint URL
+4. Select the events you want to subscribe to
+5. Click **Save**
+
+## Event Types
+
+| Event | Description |
+|-------|-------------|
+| `conversation.created` | A new conversation was started |
+| `conversation.updated` | Conversation status changed |
+| `message.created` | A new message was sent |
+| `chatbot.updated` | Chatbot settings were changed |
+
+## Verifying Webhook Signatures
+
+Every webhook request includes a signature header `X-Signature-256` that you can use to verify the request came from Supportley.
+
+```javascript
+import crypto from "crypto";
+
+function verifyWebhook(payload, signature, secret) {
+  const expected = crypto
+    .createHmac("sha256", secret)
+    .update(JSON.stringify(payload))
+    .digest("hex");
+  return crypto.timingSafeEqual(
+    Buffer.from(signature),
+    Buffer.from(expected)
+  );
+}
+```
+
+<Callout type="warn">Always verify webhook signatures to prevent forged requests. Never trust unverified payloads.</Callout>
+
+## Webhook Payload
+
+```json
+{
+  "event": "conversation.created",
+  "data": {
+    "id": "conv_456",
+    "chatbot_id": "chatbot_123",
+    "customer_email": "customer@example.com",
+    "created_at": "2025-01-20T14:30:00Z"
+  },
+  "timestamp": "2025-01-20T14:30:00Z"
+}
+```
+
+## Retry Policy
+
+If your endpoint doesn't respond with a 2xx status within 5 seconds, we'll retry up to 3 times with an exponential backoff (10s, 60s, 300s).

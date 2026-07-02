@@ -1,0 +1,39 @@
+---
+title: Shopify Integration
+description: Add the Supportley chatbot to your Shopify store.
+---
+
+## Method 1: Shopify App
+
+1. Install the **Supportley Chatbot** app from the Shopify App Store
+2. Open the app from your Shopify admin
+3. Connect your Supportley account
+4. Select the chatbot you want to display
+5. Click **Activate**
+
+## Method 2: Manual Installation
+
+1. In Shopify admin, go to **Online Store > Themes**
+2. Click **Edit Code** on your current theme
+3. Open `theme.liquid`
+4. Find the closing `</body>` tag
+5. Paste your embed code just before it
+
+```liquid
+<script>
+window.supportleyChatbotId = "YOUR_CHATBOT_ID";
+</script>
+<script src="https://cdn.supportley.app/widget.js" defer></script>
+```
+
+## Product-Specific Chatbots
+
+Use Shopify metafields to show different chatbots on different products:
+
+```liquid
+{% if product.metafields.supportley.chatbot_id %}
+<script>
+window.supportleyChatbotId = "{{ product.metafields.supportley.chatbot_id }}";
+</script>
+{% endif %}
+```

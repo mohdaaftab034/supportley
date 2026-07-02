@@ -1,0 +1,13 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "getting-started",
+    "chatbot-setup",
+    "conversations",
+    "plans-and-billing",
+    "api-reference",
+    "integrations",
+    "faq",
+    "changelog"
+  ]
+}
